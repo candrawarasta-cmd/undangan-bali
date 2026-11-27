@@ -1,0 +1,829 @@
+* {
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Cormorant Garamond", serif;
+
+  background: #111111;
+}
+
+/* HERO BACKGROUND */
+
+.hero {
+  width: 100%;
+
+  height: 100vh;
+
+  min-height: 600px;
+
+  position: relative;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+
+      rgba(150, 150, 150, 0.3),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 85% 30%,
+
+      rgba(100, 100, 100, 0.3),
+      transparent 40%
+    ),
+    linear-gradient(120deg, #050505, #292929, #101010);
+}
+
+/* BLUR EFFECT */
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -50px;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 35%,
+
+      rgba(255, 255, 255, 0.15),
+      transparent 25%
+    ),
+    radial-gradient(
+      ellipse at 70% 50%,
+
+      rgba(180, 180, 180, 0.15),
+      transparent 30%
+    );
+
+  filter: blur(50px);
+
+  pointer-events: none;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+  position: relative;
+
+  z-index: 2;
+
+  text-align: center;
+
+  color: #ffffff;
+
+  margin-top: -30px;
+}
+
+.subtitle {
+  font-size: 13px;
+
+  letter-spacing: 5px;
+
+  font-weight: 600;
+
+  margin-bottom: 20px;
+
+  color: #d0d0d0;
+}
+
+.hero-content h1 {
+  font-family: "Great Vibes", cursive;
+
+  font-size: clamp(65px, 8vw, 105px);
+
+  font-weight: 400;
+
+  color: #ffffff;
+
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.ornament {
+  font-size: 22px;
+
+  margin: 20px 0;
+
+  color: #c0c0c0;
+}
+
+.date {
+  font-size: 18px;
+
+  font-weight: 700;
+
+  color: #e0e0e0;
+
+  margin-top: 20px;
+}
+
+.hashtag {
+  font-size: 12px;
+
+  letter-spacing: 4px;
+
+  font-weight: 700;
+
+  margin-top: 25px;
+
+  color: #bdbdbd;
+}
+
+/* MUSIC BUTTON */
+
+.music-button {
+  position: absolute;
+
+  top: 35px;
+
+  right: 40px;
+
+  width: 45px;
+
+  height: 45px;
+
+  border: 1px solid #aaaaaa;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  color: #ffffff;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  z-index: 5;
+
+  transition: 0.3s;
+}
+
+.music-button:hover {
+  background: #ffffff;
+
+  color: #111111;
+}
+
+/* NAVBAR */
+
+.navbar {
+  position: absolute;
+
+  bottom: 20px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 22px;
+
+  padding: 13px 18px;
+
+  background: rgba(20, 20, 20, 0.8);
+
+  border: 1px solid rgba(200, 200, 200, 0.4);
+
+  z-index: 10;
+}
+
+.navbar a {
+  color: #dddddd;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #ffffff;
+
+  text-shadow: 0 0 10px white;
+}
+
+/* CONTENT SECTION */
+
+.content-section {
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  background: linear-gradient(135deg, #080808, #303030, #151515);
+
+  color: #ffffff;
+
+  border-top: 1px solid #555555;
+}
+
+.content-section h2 {
+  font-family: "Great Vibes", cursive;
+
+  font-size: 60px;
+
+  font-weight: 400;
+
+  margin-bottom: 20px;
+
+  color: #ffffff;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100vh;
+  }
+
+  .hero-content h1 {
+    font-size: 65px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+  }
+
+  .date {
+    font-size: 16px;
+  }
+
+  .navbar {
+    width: 95%;
+
+    gap: 12px;
+
+    padding: 12px 8px;
+
+    bottom: 20px;
+  }
+
+  .navbar a {
+    font-size: 9px;
+
+    letter-spacing: 1px;
+  }
+
+  .music-button {
+    right: 20px;
+
+    top: 20px;
+  }
+}
+
+/* ==========================
+
+   SECTION MEMPELAI
+
+========================== */
+
+.mempelai-section {
+  min-height: 100vh;
+
+  padding: 80px 20px 100px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+
+      #333333,
+      transparent 40%
+    ),
+    linear-gradient(135deg, #080808, #242424, #111111);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  color: #ffffff;
+}
+
+.mempelai-container {
+  width: 100%;
+
+  max-width: 1100px;
+}
+
+/* JUDUL */
+
+.judul-mempelai {
+  font-family: "Great Vibes", cursive;
+
+  font-size: 65px;
+
+  font-weight: 400;
+
+  color: #ffffff;
+
+  margin-bottom: 5px;
+}
+
+.mempelai-ornament {
+  color: #bdbdbd;
+
+  font-size: 22px;
+
+  margin-bottom: 55px;
+}
+
+/* CONTAINER COUPLE */
+
+.couple-container {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 45px;
+}
+
+/* CARD MEMPELAI */
+
+.couple-card {
+  width: 350px;
+
+  text-align: center;
+}
+
+/* FRAME FOTO */
+
+.photo-frame {
+  width: 270px;
+
+  height: 370px;
+
+  margin: auto;
+
+  padding: 9px;
+
+  position: relative;
+
+  background: linear-gradient(135deg, #eeeeee, #777777, #dddddd, #555555);
+}
+
+/* FOTO */
+
+.photo-frame img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+/* LABEL */
+
+.label-mempelai {
+  font-size: 11px;
+
+  letter-spacing: 5px;
+
+  color: #aaaaaa;
+
+  margin-top: 20px;
+
+  margin-bottom: 12px;
+}
+
+/* NAMA */
+
+.couple-card h3 {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  color: #ffffff;
+
+  letter-spacing: 3px;
+}
+
+/* NAMA PANGGILAN */
+
+.nama-panggilan {
+  font-family: "Great Vibes", cursive;
+
+  font-size: 25px;
+
+  color: #cccccc;
+
+  margin-top: 5px;
+}
+
+/* STATUS ANAK */
+
+.status-anak {
+  font-size: 15px;
+
+  color: #bbbbbb;
+
+  margin-top: 20px;
+}
+
+/* ORANG TUA */
+
+.orang-tua {
+  font-size: 15px;
+
+  color: #bbbbbb;
+
+  line-height: 1.7;
+
+  margin-top: 8px;
+}
+
+/* ALAMAT */
+
+.alamat {
+  font-size: 15px;
+  color: #bbbbbb;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+/* PEMISAH */
+
+.couple-separator {
+  font-family: "Great Vibes", cursive;
+
+  font-size: 55px;
+
+  color: #cccccc;
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 700px) {
+  .mempelai-section {
+    padding: 70px 15px 100px;
+  }
+
+  .judul-mempelai {
+    font-size: 55px;
+  }
+
+  .mempelai-ornament {
+    margin-bottom: 35px;
+  }
+
+  .couple-container {
+    flex-direction: column;
+
+    gap: 35px;
+  }
+
+  .couple-card {
+    width: 100%;
+  }
+
+  .photo-frame {
+    width: 230px;
+
+    height: 320px;
+  }
+
+  .couple-separator {
+    font-size: 40px;
+  }
+
+  .couple-card h3 {
+    font-size: 19px;
+  }
+}
+
+/* ==========================
+
+   DETAIL ACARA
+
+========================== */
+
+.acara-section {
+  min-height: 100vh;
+
+  padding: 100px 20px;
+
+  background:
+    radial-gradient(
+      circle at top,
+
+      #353535,
+      transparent 45%
+    ),
+    linear-gradient(135deg, #080808, #252525, #101010);
+
+  color: #ffffff;
+
+  text-align: center;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+}
+
+.acara-container {
+  width: 100%;
+
+  max-width: 1100px;
+}
+
+/* JUDUL */
+
+.acara-subtitle {
+  font-size: 12px;
+
+  letter-spacing: 5px;
+
+  color: #aaaaaa;
+
+  margin-bottom: 15px;
+}
+
+.judul-acara {
+  font-family: "Great Vibes", cursive;
+
+  font-size: 65px;
+
+  font-weight: 400;
+
+  color: #ffffff;
+}
+
+.acara-ornament {
+  color: #bdbdbd;
+
+  font-size: 22px;
+
+  margin: 15px 0 25px;
+}
+
+.acara-description {
+  max-width: 650px;
+
+  margin: 0 auto 50px;
+
+  color: #cccccc;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+/* WRAPPER */
+
+.acara-wrapper {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: stretch;
+
+  gap: 35px;
+
+  flex-wrap: wrap;
+}
+
+/* CARD ACARA */
+
+.acara-card {
+  width: 400px;
+
+  padding: 40px 30px;
+
+  background: linear-gradient(145deg, #292929, #111111);
+
+  border: 1px solid #777777;
+
+  outline: 1px solid rgba(255, 255, 255, 0.15);
+
+  outline-offset: -8px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+
+  transition: 0.4s;
+}
+
+.acara-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #ffffff;
+}
+
+/* ICON */
+
+.acara-icon {
+  font-size: 35px;
+
+  color: #cccccc;
+
+  margin-bottom: 15px;
+}
+
+/* JUDUL CARD */
+
+.acara-card h3 {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 25px;
+
+  font-weight: 600;
+
+  color: #ffffff;
+
+  margin-bottom: 20px;
+}
+
+/* GARIS */
+
+.card-line {
+  width: 70px;
+
+  height: 1px;
+
+  background: #999999;
+
+  margin: 20px auto;
+}
+
+/* TANGGAL */
+
+.tanggal-acara {
+  font-size: 16px;
+
+  color: #bbbbbb;
+}
+
+.acara-card h2 {
+  font-size: 65px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-weight: 400;
+
+  color: #ffffff;
+
+  margin: 5px 0;
+}
+
+.bulan-acara {
+  font-size: 17px;
+
+  color: #cccccc;
+}
+
+/* DETAIL */
+
+.detail-label {
+  font-size: 11px;
+
+  letter-spacing: 4px;
+
+  color: #999999;
+
+  margin-top: 25px;
+
+  margin-bottom: 8px;
+}
+
+.detail-value {
+  font-size: 17px;
+
+  color: #ffffff;
+}
+
+.alamat-acara {
+  font-size: 14px;
+
+  color: #aaaaaa;
+
+  line-height: 1.7;
+
+  margin-top: 10px;
+}
+
+/* BUTTON MAPS */
+
+.maps-button {
+  display: inline-block;
+
+  margin-top: 25px;
+
+  padding: 12px 25px;
+
+  border: 1px solid #aaaaaa;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  transition: 0.3s;
+}
+
+.maps-button:hover {
+  background: #ffffff;
+
+  color: #111111;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .acara-section {
+    padding: 80px 15px;
+  }
+
+  .judul-acara {
+    font-size: 55px;
+  }
+
+  .acara-description {
+    font-size: 15px;
+  }
+
+  .acara-wrapper {
+    gap: 25px;
+  }
+
+  .acara-card {
+    width: 100%;
+
+    max-width: 380px;
+
+    padding: 35px 20px;
+  }
+}
+
+.maps-button {
+  display: inline-block;
+
+  padding: 12px 28px;
+
+  background: #222;
+
+  color: #fff;
+
+  text-decoration: none;
+
+  border: 1px solid #777;
+
+  border-radius: 30px;
+
+  font-family: "Cormorant Garamond", serif;
+
+  letter-spacing: 1px;
+
+  transition: 0.3s ease;
+}
+
+.maps-button:hover {
+  background: #fff;
+
+  color: #222;
+}
